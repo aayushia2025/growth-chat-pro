@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import { ChatHeader } from "@/components/ChatHeader";
 import { ChatMessage } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
@@ -6,16 +6,10 @@ import { WelcomeScreen } from "@/components/WelcomeScreen";
 import { CoursesPanel } from "@/components/CoursesPanel";
 import { HiringToolkit } from "@/components/HiringToolkit";
 import { useCareerChat } from "@/hooks/useCareerChat";
-import { WaitlistModal } from "@/components/WaitlistModal";
 
 const Index = () => {
   const { messages, isLoading, sendMessage, clearMessages } = useCareerChat();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [waitlistOpen, setWaitlistOpen] = useState(false);
-
-  const handleInteraction = () => {
-    setWaitlistOpen(true);
-  };
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -28,8 +22,7 @@ const Index = () => {
   return (
     <>
       <div 
-        className="flex h-screen bg-gradient-subtle cursor-pointer"
-        onClick={handleInteraction}
+        className="flex h-screen bg-gradient-subtle"
       >
         {/* Left 1/2 - Chat */}
         <div className="w-1/2 flex flex-col border-r border-border">
@@ -40,7 +33,7 @@ const Index = () => {
             className="flex-1 overflow-y-auto"
           >
             {!hasMessages ? (
-              <WelcomeScreen onSuggestionClick={handleInteraction} />
+              <WelcomeScreen onSuggestionClick={sendMessage} />
             ) : (
               <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
                 {messages.map((message, index) => (
@@ -57,7 +50,7 @@ const Index = () => {
 
           <div className="border-t border-border bg-card/80 backdrop-blur-sm">
             <div className="max-w-2xl mx-auto px-4 py-4">
-              <ChatInput onSend={handleInteraction} isLoading={isLoading} />
+              <ChatInput onSend={sendMessage} isLoading={isLoading} />
             </div>
           </div>
         </div>
@@ -73,7 +66,6 @@ const Index = () => {
         </div>
       </div>
 
-      <WaitlistModal open={waitlistOpen} onOpenChange={setWaitlistOpen} />
     </>
   );
 };
